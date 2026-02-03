@@ -1,0 +1,300 @@
+/* src/components/common/ImageSlider.css */
+
+.image-slider {
+  position: relative;
+  width: 100%;
+  height: 600px;
+  overflow: hidden;
+  margin-bottom: 40px;
+}
+
+.slider-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.slide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 0;
+  transition: opacity 0.8s ease-in-out;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.slide.active {
+  opacity: 1;
+}
+
+.slide-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to right, rgba(0,0,0,0.3), rgba(0,0,0,0.1));
+}
+
+.slide-content {
+  position: relative;
+  z-index: 2;
+  color: white;
+  text-align: center;
+  padding: 0 20px;
+  max-width: 800px;
+}
+
+.slide-title {
+  font-size: 48px;
+  font-weight: 300;
+  letter-spacing: 2px;
+  margin-bottom: 15px;
+  text-transform: uppercase;
+  opacity: 0;
+  transform: translateY(30px);
+  animation: fadeInUp 0.8s ease 0.3s forwards;
+}
+
+.slide-subtitle {
+  font-size: 24px;
+  font-weight: 400;
+  margin-bottom: 30px;
+  opacity: 0;
+  transform: translateY(30px);
+  animation: fadeInUp 0.8s ease 0.5s forwards;
+}
+
+.slide-button {
+  display: inline-block;
+  padding: 14px 40px;
+  background-color: black;
+  color: white;
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-size: 14px;
+  font-weight: 500;
+  border: 1px solid white;
+  transition: all 0.3s ease;
+  opacity: 0;
+  transform: translateY(30px);
+  animation: fadeInUp 0.8s ease 0.7s forwards;
+}
+
+.slide-button:hover {
+  background-color: white;
+  color: black;
+  border-color: black;
+}
+
+/* Navigation Buttons */
+.slider-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(255, 255, 255, 0.8);
+  border: none;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 10;
+  transition: all 0.3s ease;
+  opacity: 0.7;
+}
+
+.slider-nav:hover {
+  background: white;
+  opacity: 1;
+  transform: translateY(-50%) scale(1.1);
+}
+
+.slider-nav.prev {
+  left: 30px;
+}
+
+.slider-nav.next {
+  right: 30px;
+}
+
+.slider-nav i {
+  font-size: 20px;
+  color: #333;
+}
+
+/* Thumbnail Navigation */
+.slider-thumbnails {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  padding: 20px;
+  position: absolute;
+  bottom: 20px;
+  left: 0;
+  right: 0;
+  z-index: 10;
+}
+
+.thumbnail {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  width: 100px;
+  text-align: center;
+  opacity: 0.6;
+  transition: all 0.3s ease;
+}
+
+.thumbnail:hover,
+.thumbnail.active {
+  opacity: 1;
+}
+
+.thumbnail-image {
+  width: 100%;
+  height: 60px;
+  background-size: cover;
+  background-position: center;
+  margin-bottom: 8px;
+  border: 2px solid transparent;
+  transition: border 0.3s ease;
+}
+
+.thumbnail.active .thumbnail-image {
+  border-color: white;
+}
+
+.thumbnail-title {
+  color: white;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Dots Indicator */
+.slider-dots {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 20px;
+  position: absolute;
+  bottom: 10px;
+  left: 0;
+  right: 0;
+  z-index: 10;
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.5);
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  transition: all 0.3s ease;
+}
+
+.dot:hover,
+.dot.active {
+  background: white;
+  transform: scale(1.2);
+}
+
+/* Animation */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .image-slider {
+    height: 500px;
+  }
+  
+  .slide-title {
+    font-size: 36px;
+  }
+  
+  .slide-subtitle {
+    font-size: 20px;
+  }
+  
+  .slider-thumbnails {
+    display: none; /* Ẩn thumbnail trên tablet */
+  }
+}
+
+@media (max-width: 768px) {
+  .image-slider {
+    height: 400px;
+  }
+  
+  .slide-title {
+    font-size: 28px;
+  }
+  
+  .slide-subtitle {
+    font-size: 18px;
+  }
+  
+  .slide-button {
+    padding: 12px 30px;
+    font-size: 12px;
+  }
+  
+  .slider-nav {
+    width: 40px;
+    height: 40px;
+  }
+  
+  .slider-nav.prev {
+    left: 15px;
+  }
+  
+  .slider-nav.next {
+    right: 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  .image-slider {
+    height: 300px;
+  }
+  
+  .slide-title {
+    font-size: 22px;
+  }
+  
+  .slide-subtitle {
+    font-size: 16px;
+    margin-bottom: 20px;
+  }
+  
+  .slide-button {
+    padding: 10px 25px;
+    font-size: 11px;
+  }
+}
